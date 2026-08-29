@@ -1,0 +1,1124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Registration</title>
+
+<style>
+
+/* ================= BASIC ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#eef2ff;
+    padding:30px 15px;
+    color:#263238;
+}
+
+
+/* ================= MAIN BOX ================= */
+
+.form-wrapper{
+    max-width:850px;
+    margin:auto;
+    background:white;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 8px 30px rgba(0,0,0,0.15);
+}
+
+
+/* ================= HEADER ================= */
+
+.header{
+    background:linear-gradient(135deg,#1769e0,#7c3aed);
+    color:white;
+    padding:35px;
+    text-align:center;
+}
+
+.header .icon{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+.header h1{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.header p{
+    font-size:15px;
+}
+
+
+/* ================= FORM ================= */
+
+.form-body{
+    padding:30px;
+}
+
+
+/* ================= SECTION ================= */
+
+.section{
+    margin-bottom:28px;
+    border:1px solid #dbe3f0;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.section-title{
+    background:#f1f5ff;
+    border-left:5px solid #1769e0;
+    padding:15px 18px;
+    color:#174ea6;
+}
+
+.section-title h2{
+    font-size:18px;
+}
+
+.section-title p{
+    font-size:12px;
+    color:#64748b;
+    margin-top:4px;
+}
+
+.section-content{
+    padding:20px;
+}
+
+
+/* ================= GRID ================= */
+
+.row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.field{
+    margin-bottom:18px;
+}
+
+.field.full{
+    grid-column:1 / -1;
+}
+
+
+/* ================= LABEL ================= */
+
+label.main-label{
+    display:block;
+    font-weight:bold;
+    font-size:14px;
+    color:#334155;
+    margin-bottom:7px;
+}
+
+.required{
+    color:#e11d48;
+}
+
+
+/* ================= INPUT ================= */
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px 13px;
+    border:1px solid #cbd5e1;
+    border-radius:6px;
+    font-size:14px;
+    outline:none;
+    background:white;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#1769e0;
+    box-shadow:0 0 0 3px #dbeafe;
+}
+
+
+/* ================= RADIO ================= */
+
+.radio-group{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    padding-top:8px;
+}
+
+.radio-item{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:14px;
+}
+
+.radio-item input{
+    width:auto;
+}
+
+
+/* ================= BUTTON ================= */
+
+.button-area{
+    text-align:center;
+    padding-top:5px;
+}
+
+button{
+    width:100%;
+    border:none;
+    padding:15px;
+    border-radius:7px;
+    background:#1769e0;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1255b7;
+}
+
+
+/* ================= SUCCESS ================= */
+
+.success{
+    display:none;
+    padding:70px 25px;
+    text-align:center;
+}
+
+.success-icon{
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    background:#22c55e;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    margin:0 auto 20px;
+}
+
+.success h2{
+    color:#16a34a;
+    margin-bottom:10px;
+}
+
+.success p{
+    color:#64748b;
+}
+
+.success .next{
+    margin-top:25px;
+    color:#1769e0;
+    font-weight:bold;
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer{
+    text-align:center;
+    padding:18px;
+    background:#f8fafc;
+    color:#64748b;
+    font-size:12px;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:650px){
+
+    body{
+        padding:10px;
+    }
+
+    .header{
+        padding:25px 15px;
+    }
+
+    .header h1{
+        font-size:24px;
+    }
+
+    .form-body{
+        padding:15px;
+    }
+
+    .row{
+        grid-template-columns:1fr;
+        gap:0;
+    }
+
+    .field.full{
+        grid-column:auto;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="form-wrapper">
+
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+    <div class="icon">🎓</div>
+
+    <h1>Student Registration Form</h1>
+
+    <p>
+        Please complete all the required information below
+    </p>
+
+</div>
+
+
+
+<!-- ================= FORM ================= -->
+
+<div class="form-body" id="formArea">
+
+<form id="studentForm">
+
+
+<!-- ================= STUDENT DETAILS ================= -->
+
+<div class="section">
+
+    <div class="section-title">
+
+        <h2>Student Details</h2>
+
+        <p>Enter your personal information</p>
+
+    </div>
+
+
+    <div class="section-content">
+
+        <div class="row">
+
+
+            <!-- FIRST NAME -->
+
+            <div class="field">
+
+                <label class="main-label">
+                    First Name <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    placeholder="Enter first name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- LAST NAME -->
+
+            <div class="field">
+
+                <label class="main-label">
+                    Last Name <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    placeholder="Enter last name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- ROLL NUMBER -->
+
+            <div class="field">
+
+                <label class="main-label">
+                    Roll Number <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    placeholder="Enter roll number"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DOB -->
+
+            <div class="field">
+
+                <label class="main-label">
+                    Date of Birth <span class="required">*</span>
+                </label>
+
+                <input
+                    type="date"
+                    required
+                >
+
+            </div>
+
+
+            <!-- GENDER -->
+
+            <div class="field">
+
+                <label class="main-label">
+                    Gender <span class="required">*</span>
+                </label>
+
+                <div class="radio-group">
+
+                    <label class="radio-item">
+
+                        <input
+                            type="radio"
+                            name="gender"
+                            required
+                        >
+
+                        Male
+
+                    </label>
+
+
+                    <label class="radio-item">
+
+                        <input
+                            type="radio"
+                            name="gender"
+                        >
+
+                        Female
+
+                    </label>
+
+
+                    <label class="radio-item">
+
+                        <input
+                            type="radio"
+                            name="gender"
+                        >
+
+                        Other
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="field">
+
+                <label class="main-label">
+                    Email Address <span class="required">*</span>
+                </label>
+
+                <input
+                    type="email"
+                    placeholder="example@gmail.com"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="field">
+
+                <label class="main-label">
+                    Phone Number <span class="required">*</span>
+                </label>
+
+                <input
+                    type="tel"
+                    placeholder="Enter phone number"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= ACADEMIC INFORMATION ================= -->
+
+<div class="section">
+
+    <div class="section-title">
+
+        <h2>Academic Information</h2>
+
+        <p>Provide your course and academic details</p>
+
+    </div>
+
+
+    <div class="section-content">
+
+        <div class="row">
+
+
+            <!-- YEAR -->
+
+            <div class="field">
+
+                <label class="main-label">
+                    Year Level <span class="required">*</span>
+                </label>
+
+                <select required>
+
+                    <option value="">
+                        Select Year
+                    </option>
+
+                    <option>1st Year</option>
+
+                    <option>2nd Year</option>
+
+                    <option>3rd Year</option>
+
+                    <option>4th Year</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- BRANCH -->
+
+            <div class="field">
+
+                <label class="main-label">
+                    Branch <span class="required">*</span>
+                </label>
+
+                <select required>
+
+                    <option value="">
+                        Select Branch
+                    </option>
+
+                    <option>CSE</option>
+
+                    <option>ECE</option>
+
+                    <option>EEE</option>
+
+                    <option>MECH</option>
+
+                    <option>CIVIL</option>
+
+                    <option>AI & ML</option>
+
+                    <option>Data Science</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- DEGREE -->
+
+            <div class="field full">
+
+                <label class="main-label">
+                    Degree Program <span class="required">*</span>
+                </label>
+
+                <select required>
+
+                    <option value="">
+                        Select Degree Program
+                    </option>
+
+                    <option>B.Tech</option>
+
+                    <option>B.Sc</option>
+
+                    <option>BCA</option>
+
+                    <option>MCA</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= ADDRESS INFORMATION ================= -->
+
+<div class="section">
+
+    <div class="section-title">
+
+        <h2>Address Information</h2>
+
+        <p>Enter your address details</p>
+
+    </div>
+
+
+    <div class="section-content">
+
+        <div class="row">
+
+
+            <!-- ADDRESS -->
+
+            <div class="field full">
+
+                <label class="main-label">
+                    Address <span class="required">*</span>
+                </label>
+
+                <textarea
+                    rows="3"
+                    placeholder="Enter your address"
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- STATE -->
+
+            <div class="field">
+
+                <label class="main-label">
+                    State <span class="required">*</span>
+                </label>
+
+                <select id="state" required>
+
+                    <option value="">
+                        Select State
+                    </option>
+
+                    <option>Andhra Pradesh</option>
+                    <option>Arunachal Pradesh</option>
+                    <option>Assam</option>
+                    <option>Bihar</option>
+                    <option>Chhattisgarh</option>
+                    <option>Goa</option>
+                    <option>Gujarat</option>
+                    <option>Haryana</option>
+                    <option>Himachal Pradesh</option>
+                    <option>Jharkhand</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                    <option>Madhya Pradesh</option>
+                    <option>Maharashtra</option>
+                    <option>Manipur</option>
+                    <option>Meghalaya</option>
+                    <option>Mizoram</option>
+                    <option>Nagaland</option>
+                    <option>Odisha</option>
+                    <option>Punjab</option>
+                    <option>Rajasthan</option>
+                    <option>Sikkim</option>
+                    <option>Tamil Nadu</option>
+                    <option>Telangana</option>
+                    <option>Tripura</option>
+                    <option>Uttar Pradesh</option>
+                    <option>Uttarakhand</option>
+                    <option>West Bengal</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CITY -->
+
+            <div class="field">
+
+                <label class="main-label">
+                    City <span class="required">*</span>
+                </label>
+
+                <select id="city" required disabled>
+
+                    <option value="">
+                        Select State First
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- POSTAL CODE -->
+
+            <div class="field">
+
+                <label class="main-label">
+                    Postal Code
+                </label>
+
+                <input
+                    type="text"
+                    placeholder="Enter postal code"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= SUBMIT ================= -->
+
+<div class="button-area">
+
+    <button type="submit">
+        Submit Registration
+    </button>
+
+</div>
+
+
+</form>
+
+</div>
+
+
+
+<!-- ================= SUCCESS ================= -->
+
+<div class="success" id="successArea">
+
+    <div class="success-icon">
+        ✓
+    </div>
+
+    <h2>
+        Registration Successful!
+    </h2>
+
+    <p>
+        Your student registration has been completed successfully.
+    </p>
+
+    <div class="next">
+        🔄 Preparing the next student registration...
+    </div>
+
+</div>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<div class="footer">
+
+    Student Registration Portal © 2026
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* ==========================================
+   STATE → CITY DATA
+========================================== */
+
+const cities = {
+
+    "Andhra Pradesh": [
+        "Vijayawada",
+        "Visakhapatnam",
+        "Guntur",
+        "Tirupati",
+        "Nellore",
+        "Kurnool",
+        "Rajahmundry",
+        "Kakinada",
+        "Kadapa",
+        "Anantapur"
+    ],
+
+    "Arunachal Pradesh": [
+        "Itanagar",
+        "Tawang",
+        "Naharlagun",
+        "Pasighat"
+    ],
+
+    "Assam": [
+        "Guwahati",
+        "Dibrugarh",
+        "Silchar",
+        "Jorhat"
+    ],
+
+    "Bihar": [
+        "Patna",
+        "Gaya",
+        "Muzaffarpur",
+        "Bhagalpur"
+    ],
+
+    "Chhattisgarh": [
+        "Raipur",
+        "Bhilai",
+        "Bilaspur",
+        "Durg"
+    ],
+
+    "Goa": [
+        "Panaji",
+        "Margao",
+        "Vasco da Gama",
+        "Mapusa"
+    ],
+
+    "Gujarat": [
+        "Ahmedabad",
+        "Surat",
+        "Vadodara",
+        "Rajkot",
+        "Gandhinagar"
+    ],
+
+    "Haryana": [
+        "Gurugram",
+        "Faridabad",
+        "Panipat",
+        "Ambala",
+        "Hisar"
+    ],
+
+    "Himachal Pradesh": [
+        "Shimla",
+        "Manali",
+        "Dharamshala",
+        "Solan"
+    ],
+
+    "Jharkhand": [
+        "Ranchi",
+        "Jamshedpur",
+        "Dhanbad",
+        "Bokaro"
+    ],
+
+    "Karnataka": [
+        "Bengaluru",
+        "Mysuru",
+        "Mangaluru",
+        "Hubballi",
+        "Belagavi"
+    ],
+
+    "Kerala": [
+        "Thiruvananthapuram",
+        "Kochi",
+        "Kozhikode",
+        "Thrissur",
+        "Kollam"
+    ],
+
+    "Madhya Pradesh": [
+        "Bhopal",
+        "Indore",
+        "Gwalior",
+        "Jabalpur",
+        "Ujjain"
+    ],
+
+    "Maharashtra": [
+        "Mumbai",
+        "Pune",
+        "Nagpur",
+        "Nashik",
+        "Aurangabad"
+    ],
+
+    "Manipur": [
+        "Imphal",
+        "Thoubal",
+        "Churachandpur"
+    ],
+
+    "Meghalaya": [
+        "Shillong",
+        "Tura",
+        "Nongpoh"
+    ],
+
+    "Mizoram": [
+        "Aizawl",
+        "Lunglei",
+        "Champhai"
+    ],
+
+    "Nagaland": [
+        "Kohima",
+        "Dimapur",
+        "Mokokchung"
+    ],
+
+    "Odisha": [
+        "Bhubaneswar",
+        "Cuttack",
+        "Rourkela",
+        "Puri"
+    ],
+
+    "Punjab": [
+        "Amritsar",
+        "Ludhiana",
+        "Jalandhar",
+        "Patiala"
+    ],
+
+    "Rajasthan": [
+        "Jaipur",
+        "Jodhpur",
+        "Udaipur",
+        "Kota",
+        "Ajmer"
+    ],
+
+    "Sikkim": [
+        "Gangtok",
+        "Namchi",
+        "Gyalshing"
+    ],
+
+    "Tamil Nadu": [
+        "Chennai",
+        "Coimbatore",
+        "Madurai",
+        "Salem",
+        "Tiruchirappalli"
+    ],
+
+    "Telangana": [
+        "Hyderabad",
+        "Warangal",
+        "Nizamabad",
+        "Karimnagar",
+        "Khammam"
+    ],
+
+    "Tripura": [
+        "Agartala",
+        "Udaipur",
+        "Dharmanagar"
+    ],
+
+    "Uttar Pradesh": [
+        "Lucknow",
+        "Kanpur",
+        "Agra",
+        "Varanasi",
+        "Noida",
+        "Prayagraj"
+    ],
+
+    "Uttarakhand": [
+        "Dehradun",
+        "Haridwar",
+        "Nainital",
+        "Rishikesh"
+    ],
+
+    "West Bengal": [
+        "Kolkata",
+        "Howrah",
+        "Siliguri",
+        "Durgapur",
+        "Asansol"
+    ]
+
+};
+
+
+/* ==========================================
+   STATE CHANGE
+========================================== */
+
+const state =
+    document.getElementById("state");
+
+const city =
+    document.getElementById("city");
+
+
+state.addEventListener("change", function(){
+
+    const selectedState = state.value;
+
+    city.innerHTML =
+        '<option value="">Select City</option>';
+
+
+    if(selectedState && cities[selectedState]){
+
+        city.disabled = false;
+
+
+        cities[selectedState].forEach(function(cityName){
+
+            const option =
+                document.createElement("option");
+
+            option.value = cityName;
+
+            option.textContent = cityName;
+
+            city.appendChild(option);
+
+        });
+
+    }
+    else{
+
+        city.disabled = true;
+
+        city.innerHTML =
+            '<option value="">Select State First</option>';
+
+    }
+
+});
+
+
+/* ==========================================
+   REGISTRATION SUCCESS
+========================================== */
+
+const form =
+    document.getElementById("studentForm");
+
+const formArea =
+    document.getElementById("formArea");
+
+const successArea =
+    document.getElementById("successArea");
+
+
+form.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+
+    /* Hide form */
+
+    formArea.style.display = "none";
+
+
+    /* Show success */
+
+    successArea.style.display = "block";
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+
+    /* After 3 seconds */
+
+    setTimeout(function(){
+
+        form.reset();
+
+
+        city.disabled = true;
+
+        city.innerHTML =
+            '<option value="">Select State First</option>';
+
+
+        successArea.style.display = "none";
+
+
+        formArea.style.display = "block";
+
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+
+    },3000);
+
+});
+
+</script>
+
+
+</body>
+</html>
+
